@@ -9,7 +9,8 @@ from agent.nodes import (
     collect_sources,
     write_summary,
     read_sources,
-    research_tools
+    research_tools,
+    take_notes,
 )
 
 
@@ -20,6 +21,7 @@ builder.add_node("plan", plan)
 
 builder.add_node("search", search)
 builder.add_node("read", read_sources)
+builder.add_node("take_notes", take_notes)
 
 builder.add_node(
     "tools",
@@ -59,11 +61,9 @@ builder.add_edge(
     "collect_sources",
     "read"
 )
+builder.add_edge("read", "take_notes")
 
-builder.add_edge(
-    "read",
-    "write"
-)
+builder.add_edge("take_notes", "write")
 
 builder.add_edge("write", END)
 

@@ -53,3 +53,22 @@ for index, source in enumerate(
         f"{index}. {source['title']}\n"
         f"   {source['url']}"
     )
+print(
+    f"Validated research notes: "
+    f"{len(result['notes'])}"
+)
+
+print("\nEvidence-backed notes:")
+
+for index, note in enumerate(
+    result["notes"],
+    start=1
+):
+
+    print(f"\nNote {index}")
+
+    print(f"Claim: {note['claim']}")
+
+    print(f"Quote: {note['quote']}")
+
+    print(f"Source: {note['source_url']}")
